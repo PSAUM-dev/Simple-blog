@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Post;
+use App\Models\Role;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,11 +16,25 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Category
+        Category::factory()->sequence(
+            [ 'name' => 'Divertissement' ],
+            [ 'name' => 'Technologie' ],
+            [ 'name' => 'Sport' ],
+            [ 'name' => 'Actualités' ],
+            [ 'name' => 'Fait divers' ],
+            [ 'name' => 'Esport' ],
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        ) -> count(6) ->create();
+
+        // Role
+        Role::factory()
+            ->sequence(['name' => 'user'], ['name' => 'admin'])
+            ->has(User::factory()
+                ->has(Post::factory()->count(10))
+                ->count(6))
+            ->count(2)
+            ->create();
+        
     }
 }
